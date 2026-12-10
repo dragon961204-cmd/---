@@ -1,0 +1,1130 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://src/book_text.gd" id="1"]
+[resource]
+script = ExtResource("1")
+text = "{
+  \"initial\": {
+    \"version\": 1,
+    \"tick\": 14,
+    \"place\": \"home\",
+    \"scene\": \"opening\",
+    \"health\": 100,
+    \"stamina\": 100,
+    \"money\": 80,
+    \"sanity\": 85,
+    \"attributes\": {
+      \"體魄\": 42,
+      \"身法\": 43,
+      \"悟性\": 65,
+      \"學識\": 60,
+      \"意志\": 55,
+      \"口才\": 48
+    },
+    \"personality\": {
+      \"謹慎\": 0,
+      \"坦率\": 0,
+      \"仁慈\": 0
+    },
+    \"traits\": {},
+    \"relations\": {},
+    \"flags\": {},
+    \"items\": {
+      \"meal\": 1
+    },
+    \"knowledge\": {},
+    \"skills\": [],
+    \"patrons\": {},
+    \"mastery\": {},
+    \"pollution\": {},
+    \"progress\": {},
+    \"practice\": {},
+    \"growth\": {},
+    \"done\": {},
+    \"encounter\": {},
+    \"ending\": \"\",
+    \"zhou\": \"home\",
+    \"log\": [],
+    \"rng\": \"\"
+  },
+  \"locations\": {
+    \"home\": {
+      \"name\": \"許家\",
+      \"desc\": \"窗紙透進天光。桌上還擱著一碗溫粥。\",
+      \"visual\": \"room\"
+    },
+    \"office\": {
+      \"name\": \"河運行\",
+      \"desc\": \"竹簾下，算盤聲與卸貨的吆喝一陣緊似一陣。\",
+      \"visual\": \"room\"
+    },
+    \"market\": {
+      \"name\": \"市集\",
+      \"desc\": \"蒸籠吐著白煙，漁客正挑揀新搓的麻繩。\",
+      \"visual\": \"room\"
+    },
+    \"tea\": {
+      \"name\": \"茶館\",
+      \"desc\": \"窗邊的人說起夜渡，聲音只夠隔桌聽見。\",
+      \"visual\": \"room\"
+    },
+    \"dock\": {
+      \"name\": \"新渡口\",
+      \"desc\": \"青溪自木樁下流過。再往下游，是一段載在舊帳上的水路。\",
+      \"visual\": \"river\"
+    },
+    \"yamen\": {
+      \"name\": \"縣衙\",
+      \"desc\": \"門房旁掛著水情告示，檔案房的門鎖著。\",
+      \"visual\": \"room\"
+    },
+    \"shrine\": {
+      \"name\": \"堤神廟\",
+      \"desc\": \"香灰積在石階上。譚先生用濕布拭去門檻上的泥。\",
+      \"visual\": \"room\"
+    },
+    \"old_dike\": {
+      \"name\": \"舊堤\",
+      \"desc\": \"石縫露出一截磨平的碑。河水到了這裡，聲音忽近忽遠。\",
+      \"via\": \"dock\",
+      \"travel\": 4,
+      \"if\": {
+        \"flags.route\": true
+      },
+      \"visual\": \"river\"
+    }
+  },
+  \"npcs\": {
+    \"mother\": {
+      \"name\": \"母親\",
+      \"at\": \"home\",
+      \"relation\": {
+        \"affection\": 85,
+        \"trust\": 80,
+        \"awe\": 50,
+        \"interest\": 50,
+        \"marks\": {}
+      }
+    },
+    \"xiaoman\": {
+      \"name\": \"許小滿\",
+      \"at\": \"home\",
+      \"relation\": {
+        \"affection\": 85,
+        \"trust\": 75,
+        \"awe\": 50,
+        \"interest\": 50,
+        \"marks\": {}
+      }
+    },
+    \"fang\": {
+      \"name\": \"方岑\",
+      \"at\": \"tea\",
+      \"relation\": {
+        \"affection\": 65,
+        \"trust\": 60,
+        \"awe\": 50,
+        \"interest\": 50,
+        \"marks\": {}
+      }
+    },
+    \"zhoulan\": {
+      \"name\": \"周蘭\",
+      \"at\": \"dock\",
+      \"relation\": {
+        \"affection\": 50,
+        \"trust\": 50,
+        \"awe\": 50,
+        \"interest\": 50,
+        \"marks\": {}
+      }
+    },
+    \"he\": {
+      \"name\": \"何掌櫃\",
+      \"at\": \"office\",
+      \"relation\": {
+        \"affection\": 35,
+        \"trust\": 50,
+        \"awe\": 50,
+        \"interest\": 50,
+        \"marks\": {}
+      }
+    },
+    \"tan\": {
+      \"name\": \"譚先生\",
+      \"at\": \"shrine\",
+      \"relation\": {
+        \"affection\": 25,
+        \"trust\": 25,
+        \"awe\": 50,
+        \"interest\": 50,
+        \"marks\": {}
+      }
+    },
+    \"luo\": {
+      \"name\": \"羅安\",
+      \"at\": \"yamen\",
+      \"relation\": {
+        \"affection\": 25,
+        \"trust\": 30,
+        \"awe\": 50,
+        \"interest\": 50,
+        \"marks\": {}
+      }
+    }
+  },
+  \"actions\": [
+    {
+      \"id\": \"talk_mother\",
+      \"name\": \"與母親談談\",
+      \"time\": 2,
+      \"text\": \"母親收起碗，囑你晚歸便捎個信。\",
+      \"once\": true,
+      \"add\": {
+        \"relations.mother.trust\": 4
+      },
+      \"at\": \"home\"
+    },
+    {
+      \"id\": \"cake_gift\",
+      \"name\": \"把桂花糕交給小滿\",
+      \"time\": 1,
+      \"text\": \"小滿把第一塊留給母親。\",
+      \"once\": true,
+      \"if\": {
+        \"items.cake\": {
+          \"min\": 1
+        }
+      },
+      \"add\": {
+        \"items.cake\": -1
+      },
+      \"set\": {
+        \"traits.守諾\": true,
+        \"relations.xiaoman.marks.履約買糕\": true
+      },
+      \"at\": \"home\"
+    },
+    {
+      \"id\": \"meal\",
+      \"name\": \"吃一頓便飯\",
+      \"time\": 1,
+      \"text\": \"熱食讓身子暖了些。\",
+      \"if\": {
+        \"items.meal\": {
+          \"min\": 1
+        }
+      },
+      \"add\": {
+        \"items.meal\": -1,
+        \"stamina\": 10
+      },
+      \"at\": \"home\"
+    },
+    {
+      \"id\": \"nap\",
+      \"name\": \"小憩\",
+      \"time\": 4,
+      \"text\": \"你醒來時，光已移到牆角。\",
+      \"add\": {
+        \"stamina\": 20
+      },
+      \"at\": \"home\"
+    },
+    {
+      \"id\": \"sleep\",
+      \"name\": \"睡八小時\",
+      \"time\": 16,
+      \"text\": \"屋裡的聲音漸次低下去。\",
+      \"add\": {
+        \"stamina\": 100,
+        \"health\": 10,
+        \"sanity\": 6
+      },
+      \"at\": \"home\"
+    },
+    {
+      \"id\": \"notes\",
+      \"name\": \"整理案件筆記\",
+      \"time\": 4,
+      \"text\": \"你把親眼所見與聽來的說法分列帳頁。\",
+      \"energy\": 8,
+      \"practice\": \"學識\",
+      \"at\": \"home\"
+    },
+    {
+      \"id\": \"work\",
+      \"name\": \"核算河運帳簿\",
+      \"time\": 8,
+      \"text\": \"何掌櫃付了今日工錢。\",
+      \"energy\": 18,
+      \"add\": {
+        \"money\": 18
+      },
+      \"practice\": \"學識\",
+      \"at\": \"office\"
+    },
+    {
+      \"id\": \"boss\",
+      \"name\": \"問何掌櫃近日生意\",
+      \"time\": 2,
+      \"text\": \"何掌櫃說少了一名熟手，貨卻不能少送。\",
+      \"once\": true,
+      \"add\": {
+        \"relations.he.trust\": 6
+      },
+      \"at\": \"office\"
+    },
+    {
+      \"id\": \"ticket\",
+      \"name\": \"查閱濕船票與帳簿\",
+      \"time\": 4,
+      \"text\": \"何掌櫃說定是有人冒領船資。你把舊印認了出來。\",
+      \"once\": true,
+      \"energy\": 8,
+      \"practice\": \"學識\",
+      \"if\": {
+        \"flags.ticket\": true
+      },
+      \"set\": {
+        \"knowledge.ticket\": true,
+        \"knowledge.seal\": true
+      },
+      \"at\": \"office\"
+    },
+    {
+      \"id\": \"buy_cake\",
+      \"name\": \"買桂花糕\",
+      \"time\": 1,
+      \"text\": \"你把桂花糕收入行囊。\",
+      \"price\": 8,
+      \"add\": {
+        \"items.cake\": 1
+      },
+      \"at\": \"market\"
+    },
+    {
+      \"id\": \"buy_meal\",
+      \"name\": \"買普通膳食\",
+      \"time\": 1,
+      \"text\": \"你把普通膳食收入行囊。\",
+      \"price\": 5,
+      \"add\": {
+        \"items.meal\": 1
+      },
+      \"at\": \"market\"
+    },
+    {
+      \"id\": \"buy_rope\",
+      \"name\": \"買繩索\",
+      \"time\": 1,
+      \"text\": \"你把繩索收入行囊。\",
+      \"price\": 12,
+      \"add\": {
+        \"items.rope\": 1
+      },
+      \"at\": \"market\"
+    },
+    {
+      \"id\": \"fang\",
+      \"name\": \"請方岑核驗票據\",
+      \"time\": 2,
+      \"text\": \"方岑把兩代印樣並排，確認濕票用的是舊印。\",
+      \"once\": true,
+      \"if\": {
+        \"knowledge.seal\": true
+      },
+      \"set\": {
+        \"relations.fang.marks.共同核驗票據\": true
+      },
+      \"add\": {
+        \"relations.fang.trust\": 10
+      },
+      \"at\": \"tea\"
+    },
+    {
+      \"id\": \"friend\",
+      \"name\": \"和方岑喝茶\",
+      \"time\": 2,
+      \"text\": \"方岑談起學堂的新測量法，給你留了一張舊圖的抄本索引。\",
+      \"once\": true,
+      \"practice\": \"學識\",
+      \"add\": {
+        \"relations.fang.affection\": 4
+      },
+      \"at\": \"tea\"
+    },
+    {
+      \"id\": \"witness\",
+      \"name\": \"詢問返家的乘客\",
+      \"time\": 2,
+      \"text\": \"那人捏緊茶盞：「問他三回，都只叫我站穩。」\",
+      \"once\": true,
+      \"if\": {
+        \"flags.rumor\": true
+      },
+      \"set\": {
+        \"knowledge.witness\": true
+      },
+      \"at\": \"tea\"
+    },
+    {
+      \"id\": \"ask_zhou\",
+      \"name\": \"陪周蘭整理遺物\",
+      \"time\": 2,
+      \"text\": \"周蘭找出一柄小鐘，說父親從前用它聽岸上的信號。\",
+      \"once\": true,
+      \"if\": {
+        \"zhou\": [
+          \"home\",
+          \"stopped\"
+        ]
+      },
+      \"set\": {
+        \"knowledge.bell\": true
+      },
+      \"add\": {
+        \"relations.zhoulan.trust\": 10
+      },
+      \"at\": \"dock\"
+    },
+    {
+      \"id\": \"crew\",
+      \"name\": \"向渡工打聽舊路\",
+      \"time\": 2,
+      \"text\": \"渡工指明舊堤陸路和鐘訊，勸你遇到霧便往岸上退。\",
+      \"once\": true,
+      \"if\": {
+        \"flags.rumor\": true
+      },
+      \"set\": {
+        \"flags.route\": true,
+        \"knowledge.bell\": true
+      },
+      \"at\": \"dock\"
+    },
+    {
+      \"id\": \"stop\",
+      \"name\": \"拿乘客證詞勸周蘭\",
+      \"time\": 2,
+      \"text\": \"你陪她在岸上等，讓她聽清那句反覆不變的話。\",
+      \"once\": true,
+      \"if\": {
+        \"zhou\": \"home\",
+        \"flags.intent\": true,
+        \"knowledge.witness\": true
+      },
+      \"set\": {
+        \"zhou\": \"stopped\",
+        \"relations.zhoulan.marks.曾勸阻夜渡\": true
+      },
+      \"add\": {
+        \"personality.仁慈\": 1
+      },
+      \"at\": \"dock\"
+    },
+    {
+      \"id\": \"plead\",
+      \"name\": \"勸周蘭別去夜渡\",
+      \"time\": 2,
+      \"text\": \"周蘭肯留在岸上，等天亮再找人問。\",
+      \"once\": true,
+      \"if\": {
+        \"zhou\": \"home\",
+        \"flags.intent\": true
+      },
+      \"check\": {
+        \"stat\": \"attributes.口才\"
+      },
+      \"set\": {
+        \"zhou\": \"stopped\",
+        \"relations.zhoulan.marks.曾勸阻夜渡\": true
+      },
+      \"fail\": {
+        \"text\": \"她道了謝，卻沒有放下遺物。\"
+      },
+      \"at\": \"dock\"
+    },
+    {
+      \"id\": \"ask_fang\",
+      \"name\": \"請方岑去照應周蘭\",
+      \"time\": 2,
+      \"text\": \"方岑帶上燈，答應在夜渡前找到她。\",
+      \"once\": true,
+      \"if\": {
+        \"zhou\": \"home\",
+        \"flags.intent\": true,
+        \"relations.fang.trust\": {
+          \"min\": 70
+        }
+      },
+      \"set\": {
+        \"flags.fang_help\": true
+      },
+      \"at\": \"tea\"
+    },
+    {
+      \"id\": \"report\",
+      \"name\": \"向羅安如實報告\",
+      \"time\": 2,
+      \"text\": \"羅安記下證詞與地點，準備安排巡查。\",
+      \"once\": true,
+      \"if\": {
+        \"flags.rumor\": true,
+        \"flags.route\": true
+      },
+      \"set\": {
+        \"flags.report\": true,
+        \"relations.luo.marks.如實報告\": true
+      },
+      \"add\": {
+        \"relations.luo.trust\": 16,
+        \"personality.坦率\": 1
+      },
+      \"at\": \"yamen\"
+    },
+    {
+      \"id\": \"archive_seal\",
+      \"name\": \"查閱舊水路圖與地方志\",
+      \"time\": 4,
+      \"text\": \"檔房裡那張舊圖仍標著廢堤。你同時抄下地方志的祭祀記載。\",
+      \"if\": {
+        \"knowledge.seal\": true,
+        \"knowledge.map\": null
+      },
+      \"energy\": 8,
+      \"practice\": \"學識\",
+      \"set\": {
+        \"knowledge.map\": true,
+        \"knowledge.gazette\": true,
+        \"flags.route\": true
+      },
+      \"at\": \"yamen\"
+    },
+    {
+      \"id\": \"archive_trust\",
+      \"name\": \"查閱舊水路圖與地方志\",
+      \"time\": 4,
+      \"text\": \"檔房裡那張舊圖仍標著廢堤。你同時抄下地方志的祭祀記載。\",
+      \"if\": {
+        \"relations.luo.trust\": {
+          \"min\": 45
+        },
+        \"knowledge.seal\": null,
+        \"knowledge.map\": null
+      },
+      \"energy\": 8,
+      \"practice\": \"學識\",
+      \"set\": {
+        \"knowledge.map\": true,
+        \"knowledge.gazette\": true,
+        \"flags.route\": true
+      },
+      \"at\": \"yamen\"
+    },
+    {
+      \"id\": \"tan\",
+      \"name\": \"向譚先生問夜渡\",
+      \"time\": 2,
+      \"text\": \"譚先生說：「聽得見熟話，未必有人在聽你說話。」\",
+      \"once\": true,
+      \"set\": {
+        \"flags.tan\": true,
+        \"knowledge.habit\": true
+      },
+      \"add\": {
+        \"relations.tan.trust\": 5
+      },
+      \"at\": \"shrine\"
+    },
+    {
+      \"id\": \"offer_seal\",
+      \"name\": \"呈上物證，請譚先生引介\",
+      \"time\": 2,
+      \"text\": \"譚先生把燈移到門檻旁。\",
+      \"if\": {
+        \"knowledge.seal\": true,
+        \"flags.tan\": true,
+        \"flags.oath\": null,
+        \"flags.lie\": null
+      },
+      \"set\": {
+        \"scene\": \"audience\"
+      },
+      \"at\": \"shrine\"
+    },
+    {
+      \"id\": \"offer_map\",
+      \"name\": \"呈上物證，請譚先生引介\",
+      \"time\": 2,
+      \"text\": \"譚先生把燈移到門檻旁。\",
+      \"if\": {
+        \"knowledge.map\": true,
+        \"knowledge.seal\": null,
+        \"flags.tan\": true,
+        \"flags.oath\": null,
+        \"flags.lie\": null
+      },
+      \"set\": {
+        \"scene\": \"audience\"
+      },
+      \"at\": \"shrine\"
+    },
+    {
+      \"id\": \"second\",
+      \"name\": \"呈交殘碑拓記，請教繫界\",
+      \"time\": 2,
+      \"text\": \"界堤君沿著抄本的缺口停了很久，准你試用繫界。\",
+      \"once\": true,
+      \"if\": {
+        \"flags.oath\": true,
+        \"knowledge.stele\": true,
+        \"patrons.jie\": true
+      },
+      \"grant\": \"JIE_02\",
+      \"at\": \"shrine\"
+    },
+    {
+      \"id\": \"revoke\",
+      \"name\": \"請解除勘碑之約\",
+      \"time\": 0,
+      \"text\": \"界堤君收回賜予。燈影越過了門檻。\",
+      \"once\": true,
+      \"if\": {
+        \"patrons.jie\": true
+      },
+      \"revoke\": \"jie\",
+      \"at\": \"shrine\"
+    },
+    {
+      \"id\": \"stele\",
+      \"name\": \"拓錄殘碑\",
+      \"time\": 4,
+      \"text\": \"碑上還有被刻刀掩去的轉折。\",
+      \"once\": true,
+      \"energy\": 8,
+      \"practice\": \"學識\",
+      \"set\": {
+        \"knowledge.stele\": true
+      },
+      \"at\": \"old_dike\"
+    },
+    {
+      \"id\": \"boundary\",
+      \"name\": \"施展辨界\",
+      \"time\": 1,
+      \"text\": \"你辨出兩排樁間的淺岸，離開時仍忍不住回頭找那條線。\",
+      \"once\": true,
+      \"if\": {
+        \"patrons.jie\": true
+      },
+      \"set\": {
+        \"knowledge.boundary\": true,
+        \"pollution.boundary\": \"門檻過分清晰\",
+        \"traits.界限執著\": true
+      },
+      \"add\": {
+        \"mastery.JIE_01\": 1
+      },
+      \"at\": \"old_dike\"
+    },
+    {
+      \"id\": \"rescue\",
+      \"name\": \"沿樁腳把周蘭拉回岸上\",
+      \"time\": 2,
+      \"text\": \"她攀住麻繩，踩著樁腳回到你身旁。\",
+      \"once\": true,
+      \"if\": {
+        \"zhou\": \"trapped\",
+        \"items.rope\": {
+          \"min\": 1
+        }
+      },
+      \"energy\": 10,
+      \"set\": {
+        \"zhou\": \"saved\",
+        \"relations.zhoulan.marks.為周蘭冒險\": true
+      },
+      \"at\": \"old_dike\"
+    },
+    {
+      \"id\": \"shore_signal\",
+      \"name\": \"照舊例敲鐘，引周蘭走淺灘\",
+      \"time\": 2,
+      \"text\": \"渡船慢了一拍。你把燈擱在矮樁上，讓她看清落腳處。\",
+      \"once\": true,
+      \"if\": {
+        \"zhou\": \"trapped\",
+        \"knowledge.bell\": true
+      },
+      \"energy\": 6,
+      \"set\": {
+        \"zhou\": \"saved\",
+        \"relations.zhoulan.marks.為周蘭冒險\": true
+      },
+      \"at\": \"old_dike\"
+    },
+    {
+      \"id\": \"board\",
+      \"name\": \"登上夜霧中的渡船\",
+      \"time\": 1,
+      \"text\": \"船上木板浸得發黑。篙影擦過水面，沒有一點聲響。\",
+      \"once\": true,
+      \"if\": {
+        \"zhou\": \"trapped\",
+        \"flags.night\": true
+      },
+      \"begin\": \"ferry\",
+      \"add\": {
+        \"sanity\": -8
+      },
+      \"at\": \"dock\"
+    }
+  ],
+  \"events\": [
+    {
+      \"id\": \"wet_ticket\",
+      \"tick\": 34,
+      \"branches\": [
+        {
+          \"if\": {
+            \"place\": \"office\"
+          },
+          \"text\": \"一名乘客帶來一張濕船票，說是周伯送他回家的。\",
+          \"set\": {
+            \"flags.ticket\": true
+          }
+        },
+        {
+          \"set\": {
+            \"flags.ticket\": true
+          }
+        }
+      ]
+    },
+    {
+      \"id\": \"rumor\",
+      \"tick\": 64,
+      \"branches\": [
+        {
+          \"text\": \"茶館裡傳開了夜渡的消息。\",
+          \"set\": {
+            \"flags.rumor\": true
+          }
+        }
+      ]
+    },
+    {
+      \"id\": \"decision\",
+      \"tick\": 80,
+      \"branches\": [
+        {
+          \"text\": \"周蘭聽說有人見過父親，打算入夜去渡口。\",
+          \"set\": {
+            \"flags.intent\": true
+          }
+        }
+      ]
+    },
+    {
+      \"id\": \"night\",
+      \"tick\": 88,
+      \"branches\": [
+        {
+          \"if\": {
+            \"zhou\": \"home\",
+            \"flags.fang_help\": true
+          },
+          \"text\": \"方岑在岸上攔住周蘭，陪她等到霧散。\",
+          \"set\": {
+            \"zhou\": \"stopped\"
+          }
+        },
+        {
+          \"if\": {
+            \"zhou\": \"home\"
+          },
+          \"text\": \"渡口少了一盞燈。周蘭已登船。\",
+          \"set\": {
+            \"zhou\": \"trapped\",
+            \"flags.night\": true
+          }
+        }
+      ]
+    },
+    {
+      \"id\": \"dawn\",
+      \"tick\": 110,
+      \"branches\": [
+        {
+          \"if\": {
+            \"zhou\": \"trapped\"
+          },
+          \"text\": \"羅安開始尋人。白日裡已望不見渡船。\",
+          \"set\": {
+            \"flags.night\": false
+          }
+        }
+      ]
+    },
+    {
+      \"id\": \"search\",
+      \"tick\": 116,
+      \"branches\": [
+        {
+          \"if\": {
+            \"zhou\": \"trapped\",
+            \"flags.report\": true
+          },
+          \"text\": \"羅安依你留下的陸路圖帶渡工抵達舊堤，帶回了周蘭。\",
+          \"set\": {
+            \"zhou\": \"saved\"
+          }
+        }
+      ]
+    },
+    {
+      \"id\": \"result\",
+      \"tick\": 132,
+      \"branches\": [
+        {
+          \"if\": {
+            \"zhou\": \"trapped\"
+          },
+          \"text\": \"搜尋的人空手折返。周家門前仍亮著燈。\",
+          \"set\": {
+            \"zhou\": \"missing\"
+          }
+        }
+      ]
+    },
+    {
+      \"id\": \"return\",
+      \"tick\": 158,
+      \"branches\": [
+        {
+          \"if\": {
+            \"zhou\": \"saved\"
+          },
+          \"text\": \"周蘭託渡工帶話，謝過昨夜替她照路的人。\"
+        },
+        {
+          \"if\": {
+            \"zhou\": \"stopped\"
+          },
+          \"text\": \"周蘭把父親的小鐘收回櫃裡，請人替她修一修提繩。\"
+        },
+        {
+          \"text\": \"何掌櫃把失蹤一欄空著，沒有落筆。\"
+        }
+      ]
+    },
+    {
+      \"id\": \"close\",
+      \"tick\": 206,
+      \"branches\": [
+        {
+          \"text\": \"青溪縣第五日。你可以翻開簿冊回顧渡亡人案件，也可以繼續安排行動。\",
+          \"set\": {
+            \"flags.closed\": true
+          }
+        }
+      ]
+    }
+  ],
+  \"scenes\": {
+    \"opening\": {
+      \"title\": \"七日前，周伯落了水\",
+      \"text\": \"許硯秋在青溪縣的家裡醒來。母親說河運行今日要點舊帳。小滿端著碗，問你下工能不能帶一包桂花糕。\",
+      \"choices\": [
+        {
+          \"id\": \"begin_day\",
+          \"name\": \"起身\",
+          \"time\": 0,
+          \"text\": \"你把小滿的話記在心裡。\"
+        }
+      ],
+      \"visual\": \"room\"
+    },
+    \"audience\": {
+      \"title\": \"界堤君\",
+      \"text\": \"燈影貼在門檻邊，始終沒有跨過來。「把舊碑照它如今的樣子錄下。你若願受辨界，我也可收回。」\",
+      \"choices\": [
+        {
+          \"id\": \"accept\",
+          \"name\": \"如實陳述，接受勘碑之約\",
+          \"time\": 0,
+          \"text\": \"你覺得門檻忽然近得可以伸手觸到。\",
+          \"grant\": \"JIE_01\",
+          \"set\": {
+            \"flags.oath\": true,
+            \"relations.tan.marks.知情接受賜予\": true
+          }
+        },
+        {
+          \"id\": \"refuse\",
+          \"name\": \"婉拒授予\",
+          \"time\": 0,
+          \"text\": \"你合上帳簿，告辭。\"
+        },
+        {
+          \"id\": \"lie\",
+          \"name\": \"謊稱已找到整座界碑\",
+          \"time\": 0,
+          \"text\": \"譚先生熄了燈，請你離開。\",
+          \"set\": {
+            \"flags.lie\": true,
+            \"relations.tan.marks.欺瞞譚先生\": true
+          },
+          \"add\": {
+            \"relations.tan.trust\": -22
+          }
+        }
+      ],
+      \"visual\": \"threshold\"
+    }
+  },
+  \"encounters\": {
+    \"ferry\": {
+      \"name\": \"夜渡\",
+      \"steps\": [
+        {
+          \"name\": \"登船\",
+          \"hint\": \"周伯把篙擱在船緣。周蘭向前探身。\",
+          \"detail\": \"篙尖沒有觸底；你可以先留意兩側的水勢。\",
+          \"damage\": 8
+        },
+        {
+          \"name\": \"行舟\",
+          \"hint\": \"水聲忽然大了些。岸上的燈退得極快。\",
+          \"detail\": \"船頭正迎著橫流，硬碰船夫只會讓你失去平衡。\",
+          \"damage\": 17
+        },
+        {
+          \"name\": \"舊堤接近\",
+          \"hint\": \"霧裡露出半截木樁。周蘭抓住船緣。\",
+          \"detail\": \"岸樁可繫繩。熟悉的鐘訊能讓船短暫挨岸。\",
+          \"damage\": 25
+        },
+        {
+          \"name\": \"危險離船\",
+          \"hint\": \"船身偏向深水。周蘭正要跨下去。\",
+          \"detail\": \"離船時要有淺岸或抓點。錯一步便會捲入水下。\",
+          \"damage\": 37
+        }
+      ],
+      \"commands\": [
+        {
+          \"id\": \"watch\",
+          \"name\": \"觀察\",
+          \"mode\": \"observe\",
+          \"text\": \"你看清下一段水勢。\",
+          \"guard\": 5
+        },
+        {
+          \"id\": \"brace\",
+          \"name\": \"穩住身體\",
+          \"mode\": \"guard\",
+          \"energy\": 4,
+          \"text\": \"你伏低身體，抓緊座板。\",
+          \"guard\": 17
+        },
+        {
+          \"id\": \"talk\",
+          \"name\": \"叫周蘭留在甲板\",
+          \"mode\": \"delay\",
+          \"energy\": 0,
+          \"if\": {
+            \"zhou\": \"trapped\"
+          },
+          \"text\": \"她回頭看你，將抬起的腳放回船板。\",
+          \"guard\": 8
+        },
+        {
+          \"id\": \"rope\",
+          \"name\": \"把繩套上岸樁\",
+          \"mode\": \"anchor\",
+          \"energy\": 8,
+          \"step\": 2,
+          \"if\": {
+            \"items.rope\": {
+              \"min\": 1
+            }
+          },
+          \"text\": \"麻繩猛然繃直，船被扯住一側。\",
+          \"guard\": 19
+        },
+        {
+          \"id\": \"bell\",
+          \"name\": \"用船鐘發靠岸訊號\",
+          \"mode\": \"slow\",
+          \"energy\": 4,
+          \"step\": 1,
+          \"if\": {
+            \"knowledge.bell\": true
+          },
+          \"text\": \"兩急一慢。周伯收篙，船暫時慢了。\",
+          \"guard\": 18
+        },
+        {
+          \"id\": \"rescue\",
+          \"name\": \"拉周蘭踏上淺岸\",
+          \"mode\": \"rescue\",
+          \"energy\": 10,
+          \"step\": 2,
+          \"if\": {
+            \"zhou\": \"trapped\"
+          },
+          \"text\": \"你拉周蘭離船。她踩上了實地。\"
+        },
+        {
+          \"id\": \"strike\",
+          \"name\": \"擊開竹篙\",
+          \"mode\": \"attack\",
+          \"energy\": 8,
+          \"check\": {
+            \"stat\": \"attributes.身法\",
+            \"modifier\": 5
+          },
+          \"text\": \"竹篙偏了一尺。周伯又照原來的動作撐了一次。\",
+          \"guard\": 9
+        },
+        {
+          \"id\": \"leave\",
+          \"name\": \"自己離船\",
+          \"mode\": \"leave\",
+          \"energy\": 12,
+          \"check\": {
+            \"stat\": \"attributes.身法\",
+            \"modifier\": -20
+          },
+          \"text\": \"你摸到石階，把自己拖出水面。\"
+        },
+        {
+          \"id\": \"JIE_01\",
+          \"mode\": \"observe\",
+          \"text\": \"霧中裂出一線淺岸。那道線在你閉眼後依然可見。\",
+          \"guard\": 9
+        },
+        {
+          \"id\": \"JIE_02\",
+          \"mode\": \"delay\",
+          \"step\": 2,
+          \"if\": {
+            \"items.rope\": {
+              \"min\": 1
+            }
+          },
+          \"text\": \"繩影停在甲板界線上，周蘭一時跨不出去。\",
+          \"guard\": 22
+        }
+      ],
+      \"exit\": \"dock\",
+      \"shore\": \"old_dike\",
+      \"loss\": \"渡船離岸。水聲鑽進耳裡，離開後仍沒有停下來。\",
+      \"subject\": \"duwangren\",
+      \"visual\": \"boat\"
+    }
+  },
+  \"skills\": {
+    \"JIE_01\": {
+      \"name\": \"辨界\",
+      \"source\": \"jie\",
+      \"energy\": 6,
+      \"desc\": \"親臨異常界線，以自身感知辨明岸線。可能留下界感侵蝕。\"
+    },
+    \"JIE_02\": {
+      \"name\": \"繫界\",
+      \"source\": \"jie\",
+      \"energy\": 10,
+      \"desc\": \"以繩索和固定點拖延一次跨越甲板邊界的危險。\"
+    }
+  },
+  \"gods\": {
+    \"jie\": {
+      \"name\": \"界堤君\",
+      \"consents\": []
+    }
+  },
+  \"items\": {
+    \"meal\": \"普通膳食\",
+    \"cake\": \"桂花糕\",
+    \"rope\": \"繩索\"
+  },
+  \"knowledge\": {
+    \"ticket\": {
+      \"title\": \"濕船票\",
+      \"text\": \"票紙泡脹了，印面仍可辨。乘客說昨夜是周伯送他渡河。\",
+      \"type\": \"線索\"
+    },
+    \"seal\": {
+      \"title\": \"舊印\",
+      \"text\": \"舊印與現行渡口圖記不符。可拿到縣衙問舊檔。\",
+      \"type\": \"文獻\"
+    },
+    \"map\": {
+      \"title\": \"舊堤圖\",
+      \"text\": \"舊水路止於廢堤，新渡口有陸路可達。\",
+      \"type\": \"文獻\"
+    },
+    \"witness\": {
+      \"title\": \"乘客證詞\",
+      \"text\": \"船夫三次說同一句話，有人問時辰，他還是照說。\",
+      \"type\": \"線索\"
+    },
+    \"bell\": {
+      \"title\": \"靠岸鐘訊\",
+      \"text\": \"舊渡工說周伯聽到兩聲急響、一聲慢響便會收篙。\",
+      \"type\": \"線索\"
+    },
+    \"habit\": {
+      \"title\": \"熟悉的話\",
+      \"text\": \"譚先生說，聽見熟悉的話，只能證明那句話還在。\",
+      \"type\": \"說法\"
+    },
+    \"stele\": {
+      \"title\": \"殘碑拓記\",
+      \"text\": \"碑文所記堤界與地方志不合。缺掉的一段像被人有意削過。\",
+      \"type\": \"文獻\"
+    },
+    \"gazette\": {
+      \"title\": \"地方志\",
+      \"text\": \"地方志將堤神記作水神，舊堤祭祀地點也與碑刻不同。\",
+      \"type\": \"文獻\"
+    },
+    \"boundary\": {
+      \"title\": \"舊岸界\",
+      \"text\": \"兩排樁腳之間仍有淺灘。隔著霧，岸聲像從更遠的地方傳來。\",
+      \"type\": \"線索\"
+    }
+  },
+  \"endings\": {
+    \"drowned\": [
+      \"水底無燈\",
+      \"水合過許硯秋的頭頂。翌日，河運行留著一頁未結的帳。\"
+    ],
+    \"changed\": [
+      \"門檻那頭\",
+      \"許硯秋再也分不清哪一側是家。曾屬於他的名字，如今只在門外重複。\"
+    ],
+    \"collapse\": [
+      \"閉門\",
+      \"家人把硯秋接回家。他再也無法獨自安排下一日。\"
+    ]
+  },
+  \"outcomes\": {
+    \"home\": \"周蘭留在家中。\",
+    \"stopped\": \"周蘭沒有上船，渡工把通往新渡口的小路守到天明。\",
+    \"saved\": \"周蘭已安全歸家。渡工暫停了夜渡。\",
+    \"missing\": \"周家門前夜夜留燈。搜救的人還沒找到周蘭。\",
+    \"trapped\": \"周蘭仍未回家。\"
+  },
+  \"bestiary\": {
+    \"duwangren\": {
+      \"name\": \"渡亡人\",
+      \"kind\": \"鬼\",
+      \"rational\": false,
+      \"presentation\": \"斗笠下沒有呼吸。竹篙未曾觸及河底。\",
+      \"case\": \"ferry\"
+    }
+  }
+}"

@@ -1,0 +1,12 @@
+config_version=5
+[application]
+config/name="邪祟"
+config/version="0.1.0"
+run/main_scene="res://scenes/main.tscn"
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.914, 0.89, 0.831, 1)
